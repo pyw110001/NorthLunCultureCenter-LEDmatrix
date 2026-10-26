@@ -1,0 +1,23 @@
+{
+  "width": 5712,
+  "height": 4284,
+  "bounds": [
+    1206,
+    816,
+    3964,
+    1135
+  ],
+  "revision": "5b4af778c57c441b",
+  "litPixels": 898653,
+  "coverageWithinFacade": 0.2302,
+  "tracing": {
+    "trackCount": 329,
+    "rejectedReflectionFragments": 37,
+    "medianCoreWidth": 3.519
+  },
+  "manualCorrections": {
+    "repairedGuides": 79,
+    "repairedRegions": 3
+  },
+  "refinedEdges": 3
+}
