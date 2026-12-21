@@ -1,9 +1,32 @@
-import { Pause, Play, Repeat2, Volume1, Volume2, VolumeX } from "lucide-react";
+import {
+  Pause,
+  Play,
+  Repeat2,
+  Square,
+  Volume1,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { FRAME_LABEL } from "../lib/desktop";
 import type { CSSProperties } from "react";
 import type { VideoController } from "../hooks/useVideo";
 import { formatTime } from "./MediaPanel";
 
 export function PlaybackBar({ media }: { media: VideoController }) {
+  if (media.desktop.active) {
+    return (
+      <div className="playback-bar desktop-bar" aria-label="桌面映射控制">
+        <span className="live-status" role="status">
+          {media.ready ? "实时映射" : "连接中"}
+        </span>
+        <span className="timecode">{FRAME_LABEL}</span>
+        <button className="button stop-sharing" onClick={media.desktop.stop}>
+          <Square size={12} fill="currentColor" />
+          停止共享
+        </button>
+      </div>
+    );
+  }
   const silent = media.muted || media.volume === 0;
   const volume = silent ? 0 : Math.round(media.volume * 100);
   return (

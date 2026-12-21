@@ -13,6 +13,7 @@ import { DEFAULT_SETTINGS } from "./types";
 import type { SceneAssets, Settings, ViewMode } from "./types";
 import { closeScene, loadScene, maskUrl } from "./lib/scene";
 import { downloadBlob, SceneRenderer } from "./lib/renderer";
+import { sampleDesktop } from "./lib/desktop";
 import { useVideo } from "./hooks/useVideo";
 import { useWorkbenchMotion } from "./hooks/useWorkbenchMotion";
 import { MediaPanel } from "./components/MediaPanel";
@@ -23,6 +24,11 @@ export default function App() {
   const [loadError, setLoadError] = useState("");
   const [mode, setMode] = useState<ViewMode>("effect");
   const [settings, setSettings] = useState<Settings>({ ...DEFAULT_SETTINGS });
+  const [desktopMapping, setDesktopMapping] = useState({
+    scale: 100,
+    x: 0,
+    y: 0,
+  });
   const [exporting, setExporting] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [toast, setToast] = useState("");
@@ -30,6 +36,13 @@ export default function App() {
   const shell = useRef<HTMLDivElement>(null);
   const { panelVisible, togglePanel } = useWorkbenchMotion(shell);
   const media = useVideo();
+  const isDesktop = media.desktop.active;
+  const currentSettings = isDesktop
+    ? { ...settings, ...desktopMapping }
+    : settings;
+  useEffect(() => {
+    if (media.desktop.active) setMode("effect");
+  }, [media.desktop.active]);
 
   useEffect(() => {
     let cancelled = false;
@@ -67,14 +80,17 @@ export default function App() {
     noticeTimer.current = setTimeout(() => setToast(""), 4200);
   }, []);
   const update = useCallback(
-    (key: keyof Settings, value: number) =>
-      setSettings((old) => ({ ...old, [key]: value })),
-    [],
+    (key: keyof Settings, value: number) => {
+      if (isDesktop && (key === "scale" || key === "x" || key === "y"))
+        setDesktopMapping((old) => ({ ...old, [key]: value }));
+      else setSettings((old) => ({ ...old, [key]: value }));
+    },
+    [isDesktop],
   );
-  const reset = useCallback(
-    () => setSettings((old) => ({ ...old, scale: 100, x: 0, y: 0 })),
-    [],
-  );
+  const reset = useCallback(() => {
+    if (isDesktop) setDesktopMapping({ scale: 100, x: 0, y: 0 });
+    else setSettings((old) => ({ ...old, scale: 100, x: 0, y: 0 }));
+  }, [isDesktop]);
 
   const exportScreenshot = async () => {
     if (
@@ -89,24 +105,37 @@ export default function App() {
     // Freeze at one real decoded frame while native-resolution assets load.
     const video = media.video;
     const capturedSrc = video?.currentSrc;
-    const resume = !!video && !video.paused;
-    if (video) video.pause();
+    const { active, crop, stretch } = media.desktop;
+    const resume = !!video && !active && !video.paused;
+    if (resume) video.pause();
     let frozen: HTMLCanvasElement | null = null;
-    if (media.ready && video && video.readyState >= 2) {
-      frozen = document.createElement("canvas");
-      frozen.width = video.videoWidth;
-      frozen.height = video.videoHeight;
-      frozen.getContext("2d")?.drawImage(video, 0, 0);
-    }
     let full: SceneAssets | null = null;
     let compositor: SceneRenderer | null = null;
     let output: HTMLCanvasElement | null = null;
     try {
+      if (active && (!video || video.readyState < 2 || !crop))
+        throw new Error("正在等待共享窗口画面");
+      if (media.ready && video && video.readyState >= 2) {
+        frozen = document.createElement("canvas");
+        if (active && crop) sampleDesktop(video, crop, frozen);
+        else {
+          frozen.width = video.videoWidth;
+          frozen.height = video.videoHeight;
+          frozen.getContext("2d")?.drawImage(video, 0, 0);
+        }
+      }
       full = await loadScene(true);
       output = document.createElement("canvas");
       compositor = new SceneRenderer(full);
       // Export always means the composed photograph, independent of inspection mode.
-      compositor.render(output, frozen, settings, "effect", full.meta.width);
+      compositor.render(
+        output,
+        frozen,
+        currentSettings,
+        "effect",
+        full.meta.width,
+        active && stretch,
+      );
       const blob = await new Promise<Blob>((resolve, reject) =>
         output!.toBlob(
           (blob) => (blob ? resolve(blob) : reject(new Error("PNG生成失败"))),
@@ -132,7 +161,12 @@ export default function App() {
         frozen.height = 1;
       }
       setExporting(false);
-      if (resume && video && video.currentSrc === capturedSrc)
+      if (
+        resume &&
+        video &&
+        video.currentSrc === capturedSrc &&
+        !media.desktop.videoRef.current?.srcObject
+      )
         video.play().catch(() => {});
     }
   };
@@ -207,7 +241,7 @@ export default function App() {
       >
         <Preview
           assets={assets}
-          settings={settings}
+          settings={currentSettings}
           mode={mode}
           setMode={setMode}
           media={media}
@@ -215,7 +249,7 @@ export default function App() {
         />
         <MediaPanel
           media={media}
-          settings={settings}
+          settings={currentSettings}
           update={update}
           reset={reset}
           visible={panelVisible}

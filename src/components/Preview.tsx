@@ -4,6 +4,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import type { SceneAssets, Settings, ViewMode } from "../types";
 import type { VideoController } from "../hooks/useVideo";
 import { SceneRenderer } from "../lib/renderer";
+import { sampleDesktop } from "../lib/desktop";
 import { PlaybackBar } from "./PlaybackBar";
 import { useTabIndicator } from "../hooks/useWorkbenchMotion";
 
@@ -28,22 +29,37 @@ export function Preview({
   useTabIndicator(tabs, mode);
   const viewport = useRef<HTMLDivElement>(null);
   const renderer = useRef<SceneRenderer | null>(null);
-  const current = useRef({ settings, mode });
-  current.current = { settings, mode };
+  const sample = useRef<HTMLCanvasElement | null>(null);
+  const { crop, stretch, active } = media.desktop;
+  const current = useRef({ settings, mode, crop, stretch });
+  current.current = { settings, mode, crop, stretch };
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(
     null,
   );
   const draw = useCallback(() => {
-    if (canvas.current && renderer.current)
-      renderer.current.render(
-        canvas.current,
-        media.video,
-        current.current.settings,
-        current.current.mode,
-      );
-  }, [media.video]);
+    if (!canvas.current || !renderer.current) return;
+    const { settings, mode, crop, stretch } = current.current;
+    const video = media.video;
+    const frame = active
+      ? crop && video && video.readyState >= 2 && mode === "effect"
+        ? sampleDesktop(
+            video,
+            crop,
+            (sample.current ??= document.createElement("canvas")),
+          )
+        : null
+      : video;
+    renderer.current.render(
+      canvas.current,
+      frame,
+      settings,
+      mode,
+      undefined,
+      active && stretch,
+    );
+  }, [media.video, active]);
 
   useEffect(() => {
     if (!assets) return;
@@ -56,7 +72,7 @@ export function Preview({
   }, [assets, draw]);
   useEffect(() => {
     draw();
-  }, [draw, settings, mode, media.ready, media.frameRevision]);
+  }, [draw, settings, mode, media.ready, media.frameRevision, crop, stretch]);
   useEffect(() => {
     const video = media.video;
     if (!video || !media.ready || !media.playing || mode !== "effect") return;

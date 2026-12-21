@@ -98,6 +98,7 @@ export class SceneRenderer {
     settings: Settings,
     mode: ViewMode,
     width = 2284,
+    stretch = false,
   ) {
     const { meta } = this.assets;
     if (mode === "mask") width = meta.width;
@@ -142,8 +143,8 @@ export class SceneRenderer {
     lc.globalCompositeOperation = "source-over";
     const fit =
       (Math.max(rw / sourceWidth, rh / sourceHeight) * settings.scale) / 100;
-    const vw = sourceWidth * fit;
-    const vh = sourceHeight * fit;
+    const vw = stretch ? (rw * settings.scale) / 100 : sourceWidth * fit;
+    const vh = stretch ? (rh * settings.scale) / 100 : sourceHeight * fit;
     lc.filter = `brightness(${settings.brightness}%)`;
     lc.drawImage(
       source,

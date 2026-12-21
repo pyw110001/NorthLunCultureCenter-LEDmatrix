@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useDesktop } from "./useDesktop";
 
 export function useVideo() {
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
+  const desktop = useDesktop(video);
   const [filename, setFilename] = useState("");
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -132,6 +134,7 @@ export function useVideo() {
         setError("请选择 MP4、WebM 或浏览器可播放的视频文件。");
         return;
       }
+      desktop.stop();
       video.pause();
       video.removeAttribute("src");
       video.load();
@@ -149,7 +152,7 @@ export function useVideo() {
       video.load();
       setFrameRevision((n) => n + 1);
     },
-    [video],
+    [video, desktop.stop],
   );
 
   const togglePlay = useCallback(() => {
@@ -177,13 +180,14 @@ export function useVideo() {
   );
 
   return {
-    video,
+    desktop,
+    video: desktop.active ? desktop.videoRef.current : video,
     setVideo,
     filename,
-    ready,
-    loading,
-    playing,
-    seeking,
+    ready: desktop.active ? !!desktop.crop : ready,
+    loading: desktop.active ? !desktop.crop : loading,
+    playing: desktop.active || playing,
+    seeking: !desktop.active && seeking,
     duration,
     currentTime,
     loop,
@@ -192,7 +196,7 @@ export function useVideo() {
     muted: audio.muted,
     changeVolume,
     toggleMute,
-    error,
+    error: desktop.error || (desktop.active ? "" : error),
     loadFile,
     togglePlay,
     seek,

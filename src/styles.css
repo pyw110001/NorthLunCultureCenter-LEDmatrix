@@ -381,6 +381,113 @@ svg {
 .source-preview:not(.has-media) video {
   visibility: hidden;
 }
+.source-actions,
+.desktop-fit,
+.crop-controls,
+.crop-info,
+.live-status,
+.crop-controls label {
+  display: flex;
+  align-items: center;
+}
+.source-actions {
+  gap: 16px;
+}
+.desktop-preview {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.desktop-image {
+  position: relative;
+  width: auto;
+  height: auto;
+  max-width: 100cqw;
+  max-height: 100cqh;
+  overflow: hidden;
+}
+.desktop-image video {
+  width: auto;
+  height: auto;
+  max-width: 100cqw;
+  max-height: 100cqh;
+  pointer-events: none;
+}
+.crop-frame {
+  position: absolute;
+  box-shadow: 0 0 0 500px #000a, inset 0 0 0 1px #fffe;
+  touch-action: none;
+}
+.crop-frame[data-movable="true"] {
+  cursor: grab;
+}
+.crop-frame[data-movable="true"]:active {
+  cursor: grabbing;
+}
+.crop-info,
+.crop-controls {
+  margin-top: 10px;
+  justify-content: space-between;
+  color: #999;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.crop-controls label {
+  gap: 8px;
+  font: 12px var(--mono);
+}
+.crop-controls input {
+  width: 72px;
+  border-radius: 3px;
+  padding: 4px 6px;
+  border: 1px solid #303030;
+  background: #171717;
+  color: #dedede;
+}
+.crop-controls input:disabled {
+  opacity: 0.45;
+}
+.desktop-fit {
+  margin-top: 14px;
+  background: #090909;
+  padding: 3px;
+  border-radius: 5px;
+}
+.desktop-fit button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  padding: 5px;
+  color: #909090;
+  border-radius: 3px;
+}
+.desktop-fit button[aria-pressed="true"] {
+  background: #282828;
+  color: #eee;
+}
+.desktop-fit button:hover {
+  color: white;
+}
+.live-status {
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.live-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #88dfae;
+}
+.desktop-bar .timecode {
+  color: #909090;
+}
+.stop-sharing {
+  margin-left: auto;
+  border-color: #353535;
+}
 .dropzone.is-dragging {
   border-color: #dddddd;
   background: #202020;
