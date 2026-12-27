@@ -32,6 +32,7 @@ jobs:
         run: |
           python -m pip install Pillow numpy
           npm run check:assets
+          npm run check:model
       - name: Typecheck and build for repository subpath
         run: npm run build:pages
       - name: Configure Pages

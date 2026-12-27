@@ -1,6 +1,7 @@
 import type { SceneAssets, SceneMetadata } from "../types";
 
-const BASE = `${import.meta.env.BASE_URL}scene/`;
+import { asset } from "../asset";
+const BASE = "scene/";
 const blobs = new Map<string, Promise<Blob>>();
 
 async function image(name: string, width?: number, revision = "") {
@@ -8,7 +9,7 @@ async function image(name: string, width?: number, revision = "") {
   if (!blobs.has(key)) {
     blobs.set(
       key,
-      fetch(`${BASE}${key}`, { cache: "no-cache" })
+      fetch(asset(`${BASE}${key}`), { cache: "no-cache" })
         .then((res) => {
           if (!res.ok) throw new Error(`场景资源加载失败：${name}`);
           return res.blob();
@@ -27,7 +28,7 @@ async function image(name: string, width?: number, revision = "") {
 }
 
 export async function loadScene(fullResolution = false): Promise<SceneAssets> {
-  const response = await fetch(`${BASE}scene.json`, { cache: "no-store" });
+  const response = await fetch(asset(`${BASE}scene.json`), { cache: "no-store" });
   if (!response.ok) throw new Error("无法加载建筑场景，请刷新后重试。");
   const meta: SceneMetadata = await response.json();
   const width = fullResolution ? undefined : Math.min(2284, meta.width);
@@ -57,5 +58,5 @@ export function closeScene(scene: SceneAssets) {
 }
 
 export function maskUrl(revision = "") {
-  return `${BASE}led-mask.png?v=${revision}`;
+  return asset(`${BASE}led-mask.png?v=${revision}`);
 }

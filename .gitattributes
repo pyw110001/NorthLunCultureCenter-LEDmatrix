@@ -1,0 +1,16 @@
+# Keep embedded text consistent between Windows checkouts and Pages builds.
+index.html text eol=lf
+public/favicon.svg text eol=lf
+public/scene/scene.json text eol=lf
+public/licenses/*.md text eol=lf
+public/licenses/*.txt text eol=lf
+src/**/*.glsl text eol=lf
+*.cmd text eol=crlf
+
+# Preserve the exact bytes of models, textures, and demonstration clips.
+*.blend binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary

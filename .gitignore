@@ -11,6 +11,12 @@ __pycache__/
 !.env.example
 *.pyc
 *.mp4
+!public/shows/Tide.mp4
+!public/shows/Onsite.mp4
+!public/shows/DragonV2.mp4
+!public/shows/FlightV2.mp4
+!public/shows/Rise.mp4
+!public/reference/street.mp4
 *.webm
 *.mov
 *.m4v
@@ -21,3 +27,6 @@ coverage/
 playwright-report/
 output/playwright/
 test-results/
+input/
+*.blend[0-9]*
+release/

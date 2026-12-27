@@ -1,136 +1,107 @@
-# NorthLunCultureCenter-LEDmatrix
+# 北仑文化中心 LED Matrix · 三维映射模拟器
 
-北仑文化中心灯带映射工作台。选择本地视频或实时共享窗口，将画面映射到建筑竖向灯带，保留灯带间隙、横向构件和树木遮挡。
+[![GitHub Pages](https://github.com/pyw110001/NorthLunCultureCenter-LEDmatrix/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/pyw110001/NorthLunCultureCenter-LEDmatrix/actions/workflows/deploy-pages.yml)
 
-[在线体验](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/) · [源代码](https://github.com/pyw110001/NorthLunCultureCenter-LEDmatrix) · [部署状态](https://github.com/pyw110001/NorthLunCultureCenter-LEDmatrix/actions/workflows/deploy-pages.yml)
+**[打开三维模拟器](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/)**　·　[互动 STUDIO](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=field)　·　[实拍采样夜景](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?video=Onsite&view=street&night)　·　[鸟瞰全景](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?view=aerial)　·　[二维照片工作台](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?photo)
 
-![GitHub Pages](https://github.com/pyw110001/NorthLunCultureCenter-LEDmatrix/actions/workflows/deploy-pages.yml/badge.svg)
+把视频、共享窗口或互动光效映射到北仑文化中心的 **1,749 根模拟灯带**上。拖动相机，从沿街正面转到露台、屋顶和背面，检查图案在弧形立面上的位置、接缝与遮挡。
 
-![灯带映射工作台预览](docs/preview.png)
+[![潮汐光谱映射到北仑文化中心外立面，模拟器自由视角实截](docs/simulator.png)](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/)
 
-## 功能
+## 第一次看效果
 
-| 功能 | 说明 |
+1. 打开[视频映射](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/)，默认播放“潮汐光谱”。左键拖动旋转，右键拖动平移，滚轮缩放。触屏用单指旋转、双指平移或缩放。
+2. 按 **2** 看沿街正面，按 **3** 看鸟瞰，按 **7** 检查背面。打开“自动环视”可连续观看一圈。用环境菜单切换暮色和深夜，或单独隐藏树木、周边建筑。
+3. 点击右上角的“项目对照与模型下载”，切到“现场视频”。暂停后点击 **在模型中查看此帧**，三维场景会跳到对应时刻。点击右栏“实拍对照”，可在现场原片和提取的灯幕之间切换。
+
+<details>
+<summary>查看实拍与三维模型的同步对照</summary>
+
+![同一时刻的夜间三维模拟和实拍小窗](docs/onsite.png)
+
+[现场灯幕](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?video=Onsite&view=street&night) 保留了原片 212 帧的时序和片尾的蓝色画面。采样来自单一街景机位，树冠与灯杆遮挡处局部留空。背面在正面投影模式下保持熄灭。
+
+</details>
+
+## VIDEO MAPPING
+
+拖入本地视频，或点击“导入视频”。推荐使用 H.264 MP4 或 WebM。播放器支持暂停、定位、循环、倍速、静音与音量调整。内置演示片均无声。若新文件无法解码，上一段可播放的视频会保留。
+
+| 映射方式 | 适用内容 | 核对方法 | 2038 × 800 透明模板 |
+| --- | --- | --- | --- |
+| 环绕展开 | 连续光带、整圈动画、互动效果 | 按弧长横向展开，分岔点对齐，按标高纵向采样。用环视检查接缝 | [环绕 PNG](docs/wrap-2038x800.png) |
+| 正面投影 | 沿街画面、现场采样 | 从固定街景机位投射，剔除背向和被遮挡的灯带。旋转观察相机时图案位置不变 | [正投 PNG](docs/front-2038x800.png) |
+
+- **内置片库**　[潮汐光谱](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?video=Tide)、[金龙贺岁](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?video=DragonV2)、[球类飞驰](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?video=FlightV2) 和 [光之上升](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?video=Rise) 默认环绕。现场灯幕和桌面捕获默认正投。
+- **画面定位**　在右栏调整缩放、水平和垂直偏移、亮度及光晕。导入本地视频后，可选“铺满格栅”“等比覆盖”或“完整显示”。
+- **模板制作**　白色表示立面可覆盖区域。换源或调整映射后，打开 **原画 → 映射范围**，点击下载按钮保存当前透明 PNG。长边上限 4096 像素。原画截图不包含引导蒙版。
+- **桌面捕获**　经浏览器允许后选择独立的素材窗口或标签页。拖动白框或输入 X/Y，取景输出固定为 2038 × 800。来源尺寸不足时会按目标比例取最大区域并放大。切换到互动模式会停止共享。
+
+## 互动 STUDIO
+
+选择 **交互**，在三维幕墙、原画或右侧小窗操作。按 **C** 或点击 **旋转** 调整机位，再切回交互。六个实时效果沿用[上海国际体操中心项目](https://github.com/pyw110001/SHANGHAI-INTERNATIONAL-GYMNASTICS-CENTER/tree/a4adb1bded192171d3bb2c4b52ed72d202fb1924)的交互逻辑，重新适配北仑的曲面格栅和鼠标拾取坐标。
+
+[![互动 STUDIO 实截，粒子流场的极光预设](docs/studio.png)](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=field)
+
+| 在线效果 | 操作 |
 | --- | --- |
-| 精细灯带蒙版 | 基于5712×4284原图，逐条灯带Alpha与抗锯齿边缘，保留建筑遮挡 |
-| 本地视频映射 | 浏览器解码，按比例覆盖立面，支持缩放、水平和垂直位置调整 |
-| 桌面映射 | 实时截取 2038 × 800 画面，支持拖动取景框、输入像素坐标和切换铺满／等比覆盖 |
-| 灯光模拟 | 亮度、柔光与原灯压制独立调节 |
-| 播放与声音 | 播放、暂停、跳转、循环、静音和0—100%音量；默认开启声音、80%音量 |
-| 检查与导出 | 原图／效果／蒙版切换，蒙版放大和平移，5712×4284截图与透明PNG下载 |
-| 极简桌面界面 | 黑灰配色、GSAP面板过渡与悬停反馈，可收起参数，全屏预览 |
+| [粒子流场](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=field) | **漂流、旋涡、极光、星轨、原始** 五种预设。移动扰动，按住吸引。“原始”可拖动交互圆盘，双击或按 Home 回中 |
+| [流光粒子](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=fluid) | 左键吸引，右键推散。可调色温、重力、黏度、粒径和数量 |
+| [色彩粒子场](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=chroma) | 左键吸引，右键爆散。可拖入 25 MB 以内的 JPG、PNG、WebP 图片或导入本地音频，调整取色与音频响应 |
+| [微光格栅](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=micro-slats) | 移动留下光迹，单击激起波纹 |
+| [螺旋光轨](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=line-spiral) | 移动牵引光线，单击释放光波 |
+| [辉光指针](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/?interactive=glow-cursor) | 移动绘光，单击绽放 |
 
-推荐使用桌面Chrome／Edge，窗口宽度1280px及以上。视频文件仅通过浏览器Object URL读取，不发送到服务器；访问在线版会从GitHub Pages加载应用和建筑场景资产。
+推荐使用启用硬件加速并支持 WebGL 2 的桌面 Chrome 或 Edge。WebGPU 不可用时，流光粒子和粒子流场可使用 2D 兼容模式，密度和运动细节会有差异。画面不流畅时可先降低画质。用户导入的媒体和共享画面只在浏览器中处理，刷新后需重新选择。
 
-技术栈：React、TypeScript、Vite、Canvas 2D、GSAP；蒙版工具使用Python、Pillow、NumPy、OpenCV与SciPy。
+## 演示快捷键
 
-## 启动
+| 按键 | 功能 |
+| --- | --- |
+| `1` `2` `3` `4` | 自由视角、街景正面、鸟瞰全景、广场人视 |
+| `5` `6` `7` `8` | 露台近景、东侧立面、建筑背面、屋顶俯视 |
+| `R` / `N` | 恢复所选机位 / 切换暮色与深夜 |
+| `C` / 空格 | 互动模式切换交互与旋转 / 画面获得焦点时播放或暂停 |
+| `P` / `H` / `F` | 收放参数 / 隐藏界面 / 全屏演示 |
 
-需要 Node.js **22.12+ 或 24+**，Windows Chrome / Edge。仅面向桌面端，推荐窗口宽度1280px及以上；窗口缩小后仍保持左右工作台布局。
+## 模型与精度
 
-```powershell
-npm ci
-npm run dev
-```
+[Blender 工程](blender/Beilun.blend) · [网页 GLB](public/models/beilun.glb) · [格栅明细 CSV](blender/fins.csv) · [模型维护](docs/模型维护.md) · [照片工作台说明](docs/照片工作台.md)
 
-打开 <http://127.0.0.1:4186>。也可以双击 `启动项目.cmd`；首次运行自动安装锁定的依赖。端口被占用时会明确退出，不会自动换端口。
+建筑取自 `220513_北仑建筑模型.3dm`。按一根外层格栅对应一根虚拟灯带建模，上层闭环 608 根，中间开口段 371 根，下层闭环 770 根。格栅表保留 Rhino 对象索引、GUID、端点标高、法线、宽度与弧长。门厅、玻璃、台阶和景观独立着色。
 
-生产构建与本地预览：
+需要导入 Blender 或其他三维软件时，可在模拟器右上角“项目对照与模型下载”选择 **通用 GLB**。网页 GLB 需要 Meshopt 解码器。视频、互动、环境着色及光晕由网页实时渲染。
 
-```powershell
-npm run build
-npm run preview
-```
+**适用范围**　用于检查图案构图、连续性和多角度遮挡。街景机位依据照片与实拍估计，环境光、远景和部分绿化为演示模拟。现场投放前仍需核对实际灯位、像素走线、控制器地址和配光数据。
 
-`npm run build` 生成的 `dist/` 是静态网站，可部署在静态HTTP服务的根目录。不要直接双击 `index.html`，浏览器需要从 HTTP 服务读取场景资源。本项目没有后端、外部字体、分析追踪或媒体上传接口。
+## 本机运行与离线使用
 
-## GitHub Pages部署
-
-仓库的 `main` 分支推送会自动运行 `.github/workflows/deploy-pages.yml`：安装锁定依赖、校验场景资产、完成TypeScript检查、构建并部署到GitHub Pages。也可在Actions页面手动运行。
+使用 Node.js 22.12+ 或 24。Windows 可双击 [启动项目.cmd](启动项目.cmd)，也可以在仓库根目录执行以下命令。
 
 ```powershell
-npm run build:pages
+npm.cmd ci
+npm.cmd run dev
 ```
 
-Pages构建使用 `/NorthLunCultureCenter-LEDmatrix/` 作为资源路径，输出仍为 `dist/`；本地 `npm run dev` 继续使用根路径。部署地址：
+打开 [本机模拟器](http://127.0.0.1:4186/)。线上链接的查询参数也适用于本机，例如 [深夜街景](http://127.0.0.1:4186/?view=street&night)。运行现成模拟器无需 Rhino、Blender、Python 或 FFmpeg。
 
-<https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/>
+| 命令 | 输出或检查 |
+| --- | --- |
+| `npm.cmd run build` | 生成 `dist/` 静态站点，通过 HTTP 服务访问 |
+| `npm.cmd run build:pages` | 为 `/NorthLunCultureCenter-LEDmatrix/` 子路径构建 |
+| `npm.cmd run build:portable` | 生成可单独复制、双击打开的 `release/北仑文化中心-三维映射模拟器.html` |
+| `npm.cmd run check:model` | 对照 CSV 验证 1,749 根灯带的位置、法线、UV 和接缝 |
 
-若复用到其他仓库，需要修改 `build:pages` 中的仓库路径，并在仓库Settings → Pages中将Source设为GitHub Actions。部署仅需GitHub自动提供的 `GITHUB_TOKEN`，不需要配置个人令牌。
-
-## 操作
-
-### 桌面映射
-
-1. 用桌面 Chrome 或 Edge 打开本机地址或 HTTPS 页面，点击右侧 **桌面映射**，在浏览器弹窗中选择目标窗口并允许共享。也可以选择标签页或整个屏幕。建议单独共享素材窗口，避免工作台出现在取景框内形成递归画面。
-2. 白框内的内容实时送入 **2038 × 800** 画布。来源尺寸与画布一致时使用整幅画面。来源更大时默认居中，可拖动白框或输入 **X / Y** 精确定位左上角，点击 **居中** 恢复。窗口边框、标题栏是否包含在来源内取决于浏览器和系统。
-3. 来源任一边不足时，按目标比例取最大可用区域，再放大到固定画布。侧栏会标明取景尺寸和放大状态。窗口和屏幕以浏览器提供的画面像素计，Chrome 标签页会按浏览器报告的像素比校正。网页不会修改其他应用的窗口大小。
-4. **铺满格栅** 默认将整个取景框拉伸到立面外接矩形。需要保持图形比例时切换到 **等比覆盖**，此时上下会裁切。两种方式都只在蒙版灯带内显示内容。下方缩放和位置滑杆用于调整取景后的画面在建筑上的位置。
-5. **截图** 导出当前合成帧，实时共享不中断。点击 **更换窗口** 重新选择，取消选择会保留当前来源。点击底部 **停止共享**、从浏览器停止共享或关闭来源后，工作台回到之前暂停的视频或建筑原图。
-
-桌面和本地视频分别保留缩放与位置，共用亮度、柔光和原灯压制。桌面模式仅在本机处理共享画面，不录制、不上传、不采集系统声音。源应用仍可自行播放声音。收起面板或切换到蒙版检查不会停止共享。
-
-### 本地视频
-
-1. 选择或拖入本地视频。推荐 H.264 MP4 或 WebM；MOV、HEVC 等格式是否支持取决于浏览器及系统解码器。不支持时会显示错误，可重新选择视频。
-2. 视频读取后停在真实首帧，点击画面下方的播放键开始。可暂停、拖动进度、取消／开启循环。播放默认开启声音、音量80%；底部扬声器按钮切换静音，音量滑杆调节0—100%。静音后再次开启会恢复之前的音量，拖动音量滑杆也会开启声音。换片保留音量与静音设置，收起参数面板不影响声音。源视频需包含浏览器能够解码的音轨。
-3. 用缩放、水平位置、垂直位置调整内容。默认保持视频比例，居中覆盖发光立面区域；超出的内容裁切。位置数值以立面宽高的百分比表示。缩小或移开视频后，未覆盖部分显示压暗后的立面。
-4. 亮度控制视频发光强度；柔光只加入小半径低强度光晕，保留灯带间隙。原灯压制默认100%，可降低以保留更多照片原有灯光。重置映射仅重置视频的位置和缩放。
-5. “原图”查看未修改照片；“蒙版检查”查看白色灯带与透明棋盘背景，支持滚轮／按钮缩放、拖动、“原始像素1:1”和适应画面。
-6. “截图”始终导出当前视频帧与建筑的合成图，**5712×4284 PNG**，不包含界面或检查棋盘；无视频时导出原图。导出会暂时暂停视频，完成后恢复之前的播放状态。
-7. “下载蒙版”导出 **5712×4284 RGBA PNG**，RGB为白色、Alpha为灯带覆盖率，其余区域透明，与原图直接对齐。
-
-界面采用黑灰极简工作台：预览模式使用细线标签，视频导入和素材预览合并为一个区域，参数数值直接显示在滑杆上方。右上角可收起／展开参数面板，播放位置和当前素材会保留。侧栏使用GSAP约0.48秒的滑动淡入／淡出，预览与播放栏通过Flip同步过渡，连续点击会从当前画面反向衔接。模式下划线约0.3秒移动；按钮有轻微悬停、按压与键盘焦点反馈，素材框和滑杆也有悬停反馈。系统开启“减少动态效果”后跳过位移和缩放过渡。
-
-全屏按钮显示完整桌面工作台，按 Esc 退出。画面与参数面板始终保持左右布局；较矮窗口中参数面板可独立滚动，不切换为手机布局。
-
-## 资产与重建
-
-`public/scene/original.jpg` 保存5712×4284原始夜景照片。其他资源均由原图确定性计算生成，不使用AI重绘建筑。
-
-- `led-mask.png`：逐像素灯带Alpha，含抗锯齿边缘及真实间隙。
-- `neutral.jpg`：针对原有发光像素及邻近光晕压暗的背景。浏览器只在建筑裁切区域内混合这一层，建筑以外仍使用原图。
-- `facade-clip.png`：建筑边界／遮挡裁切层，限制背景修正与轻微柔光。
-- `scene.json`：原图尺寸与视频映射范围。
-
-安装Python图像依赖后，可完整重建：
+**制作完整演示包**　先安装桌面 Chrome、Python 和下列依赖。打包命令会在断网的浏览器上下文中验证离线文件，导出两种模板和通用 GLB，再生成 `release/北仑文化中心-演示与模型.zip`。
 
 ```powershell
-python -m pip install -r tools/requirements.txt
-npm run assets
+python -m pip install Pillow numpy playwright
+npm.cmd run check:assets
+npm.cmd run package:delivery
 ```
 
-脚本 `tools/generate_assets.py` 配合 `tools/stripe_tracing.py` 使用局部优势亮线作种子，沿竖向中心线连接暗部，仅重建灯带发光核心。实际半高宽测量、分支反光剔除、亚像素抗锯齿与端点延伸避免把玻璃反光、光晕和整片格栅面选入。屋顶弯头另在原图的窄边缘带内识别；暗色横梁和前景树叶继续遮挡灯带。
+已有单文件版时可用 `npm.cmd run check:web -- --browser msedge` 验证 Edge。使用 `--no-webgpu` 测试兼容路径，或使用 `--url http://127.0.0.1:4186/` 检查本机服务。
 
-`tools/mask-config.json` 保存人工描绘的建筑包络、横向接缝、遮挡校正与追踪参数，坐标基准为1824×1368，运行时转换到原图尺寸。改变生成参数后刷新网页；场景带内容版本号，预览和下载均按版本加载，避免复用旧蒙版。渲染范围自动包含修正后的端点。
+`main` 分支推送后由 [GitHub Actions](https://github.com/pyw110001/NorthLunCultureCenter-LEDmatrix/actions/workflows/deploy-pages.yml) 校验照片资源与模型，构建并部署到 [GitHub Pages](https://pyw110001.github.io/NorthLunCultureCenter-LEDmatrix/)。原始 `input/`、本机测试媒体、依赖缓存及 `release/` 产物不在仓库中。重新从 Rhino 原件转换时需自行提供同版文件。模型生成、网页渲染与互动逻辑分别位于 [blender](blender/)、[src/scene](src/scene/) 和 [src/interactive](src/interactive/)。
 
-其中 `manualCorrections` 保存用户标注的定点修正：中部和右侧两个暗部区域按上层与前层立面的实际灯带位置分别校准，共79条几何路径。后层小三角灯带按最新标注恢复（`roofTrim` 为 `null`）。`tools/manual_corrections.py` 按校准路径重建发光核心，保留透明间隙与横向构件，不再因拍摄时该处偏暗而产生缺口。
-
-`edgeRefinements` 与 `tools/edge_refinements.py` 负责标注中的顶部圆角、右侧上沿和端头：外轮廓按原图重新描定，在窄边缘带中补足实际发光像素，同时单独压低原照片白边。这样视频颜色能够覆盖到边缘，而不是叠在原本发白的背景之上；右端两个墙面之间的真实空隙仍透明。
-
-## 技术说明
-
-React + TypeScript + Vite，Canvas 2D合成。预览使用缩小的背景资源和限定在立面区域的离屏画布；蒙版检查使用原尺寸蒙版。视频以 `requestVideoFrameCallback` 更新，旧浏览器退回 `requestAnimationFrame`。暂停、跳转和调整参数会重绘。截图使用同一合成器与原尺寸资产，并在点击时冻结源视频帧。
-
-模拟基于一张已拍摄、已经曝光的照片。原灯压制无法恢复过曝像素的真实材质；照片中少量固定屋顶反光、建筑照明和室内亮部仍属于背景。它是照片效果预览，不是灯具布点／DMX控制或建筑曲面展开工具。
-
-```powershell
-npm run typecheck
-npm run check:assets
-npm run build
-```
-
-参考视频仅用于观察实体格栅效果；未把该视频或临时验收素材打包到应用。依赖缓存、构建产物和临时截图由 `.gitignore` 排除。本地版从本机服务、在线版从GitHub Pages读取静态资源；用户视频均通过Object URL本地解码，换片时会释放旧URL。
-
-## 项目结构
-
-```text
-src/                     React组件、视频控制和Canvas合成器
-public/scene/            原图、灯带蒙版、压暗背景、建筑裁切和版本元数据
-tools/                   可重建蒙版的Python工具与人工校正数据
-docs/preview.png         工作台截图
-.github/workflows/       GitHub Pages自动校验与发布流程
-启动项目.cmd              Windows一键启动
-```
-
-上传内容包含运行源码、锁文件、原始建筑照片、处理资产和生成工具。用户视频、参考视频、音频、依赖目录、构建产物、环境变量文件和本机测试缓存均排除在仓库外。截图中的视频仅用于展示交互，应用不捆绑该视频。
+[现场演示说明](docs/现场演示.txt) · [环境素材](docs/环境素材.md) · [素材来源和第三方声明](public/licenses/project.md)
